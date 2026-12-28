@@ -381,7 +381,7 @@ public class TimePanel extends JPanel {
 
 		milliSecondSpinner = new JSpinner();
 		milliSecondPanel.add(milliSecondSpinner);
-		milliSecondSpinner.setModel(new SpinnerNumberModel(0, 0, 9999, 1));
+		milliSecondSpinner.setModel(new SpinnerNumberModel(0, 0, 999, 1));
 
 		nowPanel = new JPanel();
 		controlPanel.add(nowPanel);
