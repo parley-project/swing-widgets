@@ -26,6 +26,18 @@ public class TestMillisecondRange {
 		});
 	}
 
+	@Test
+	public void setTimeSetsSecondsAndMilliseconds() throws Exception {
+		javax.swing.SwingUtilities.invokeAndWait(() -> {
+			TimePanel panel = new TimePanel();
+			panel.setEditSeconds(true);
+			panel.setEditMilliSeconds(true);
+			panel.setTime(new java.util.Date(1772724030456L));
+			assertEquals(30, panel.getSecond());
+			assertEquals(456, panel.getMillisSecond());
+		});
+	}
+
 	private static void collect(Container parent, List<Object> maximums) {
 		for (Component child : parent.getComponents()) {
 			if (child instanceof JSpinner) {

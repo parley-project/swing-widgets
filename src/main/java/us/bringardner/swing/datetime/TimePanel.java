@@ -124,6 +124,8 @@ public class TimePanel extends JPanel {
 	public void setTime(Calendar cal) {
 		setMinute(cal.get(Calendar.MINUTE));
 		setHour(cal.get(Calendar.HOUR_OF_DAY));
+		setSeconds(cal.get(Calendar.SECOND));
+		setMilliSeconds(cal.get(Calendar.MILLISECOND));
 	}
 
 	public void setTime(Date time) {
