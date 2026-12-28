@@ -38,6 +38,28 @@ public class TestMillisecondRange {
 		});
 	}
 
+	@Test
+	public void millisecondsAreShownWithThreeDigits() throws Exception {
+		javax.swing.SwingUtilities.invokeAndWait(() -> {
+			TimePanel panel = new TimePanel();
+			panel.setMilliSeconds(7);
+			List<JSpinner> spinners = new ArrayList<>();
+			spinners(panel, spinners);
+			JSpinner millis = spinners.get(spinners.size() - 1);
+			assertEquals("007", ((JSpinner.DefaultEditor) millis.getEditor()).getTextField().getText());
+		});
+	}
+
+	private static void spinners(Container parent, List<JSpinner> found) {
+		for (Component child : parent.getComponents()) {
+			if (child instanceof JSpinner) {
+				found.add((JSpinner) child);
+			} else if (child instanceof Container) {
+				spinners((Container) child, found);
+			}
+		}
+	}
+
 	private static void collect(Container parent, List<Object> maximums) {
 		for (Component child : parent.getComponents()) {
 			if (child instanceof JSpinner) {

@@ -384,6 +384,8 @@ public class TimePanel extends JPanel {
 		milliSecondSpinner = new JSpinner();
 		milliSecondPanel.add(milliSecondSpinner);
 		milliSecondSpinner.setModel(new SpinnerNumberModel(0, 0, 999, 1));
+		// 7 milliseconds is .007: .7 reads like 700
+		milliSecondSpinner.setEditor(new JSpinner.NumberEditor(milliSecondSpinner, "000"));
 
 		nowPanel = new JPanel();
 		controlPanel.add(nowPanel);
