@@ -40,6 +40,20 @@ public class TestFindPanel {
 	}
 
 	@Test
+	public void stillFindsAfterTheLookIsAppliedAgain() {
+		JTextArea area = area("echo one\necho two\n");
+		FindPanel p = new FindPanel(area);
+		p.showPanel(false);
+		p.findField().setText("one");
+		javax.swing.JTextField before = p.findField();
+		// what a change of theme does, which gives the boxes new text fields
+		javax.swing.SwingUtilities.updateComponentTreeUI(p);
+		org.junit.jupiter.api.Assertions.assertNotSame(before, p.findField());
+		p.findField().setText("two");
+		assertEquals("14-17", selected(area));
+	}
+
+	@Test
 	public void findsAsItIsTyped() {
 		JTextArea area = area("echo one\necho two\necho three\n");
 		FindPanel p = new FindPanel(area);

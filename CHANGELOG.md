@@ -4,6 +4,8 @@
 
 ### Fixed (2026-12-29)
 
+- **`FindPanel` still finds after a change of theme.** Applying a look again gives its boxes new
+  text fields, and it went on listening to the old ones: what was typed was never looked for.
 - **Table headers can be read on macOS.** The gradient look gave them the theme's header text color,
   but macOS kept drawing its own light header behind it. They now have the theme's header color too.
 

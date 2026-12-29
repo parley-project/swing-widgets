@@ -62,8 +62,9 @@ public class FindPanel extends JPanel {
 	private final DefaultComboBoxModel<String> replaceModel = new DefaultComboBoxModel<String>();
 	private final JComboBox<String> findBox = new JComboBox<String>(findModel);
 	private final JComboBox<String> replaceBox = new JComboBox<String>(replaceModel);
-	private final JTextField findField;
-	private final JTextField replaceField;
+	/** the boxes' text fields: a box gets a new one when the look is applied again */
+	private JTextField findField;
+	private JTextField replaceField;
 
 	private final JToggleButton expand = new JToggleButton("▸");
 	private final JToggleButton caseButton = new JToggleButton("Aa");
@@ -104,8 +105,6 @@ public class FindPanel extends JPanel {
 		findBox.setMaximumRowCount(20);
 		replaceBox.setEditable(true);
 		replaceBox.setMaximumRowCount(20);
-		findField = (JTextField) findBox.getEditor().getEditorComponent();
-		replaceField = (JTextField) replaceBox.getEditor().getEditorComponent();
 
 		setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 0, 1, 0, separatorColor()),
@@ -190,37 +189,8 @@ public class FindPanel extends JPanel {
 			b.addActionListener(e->lookAsYouType());
 		}
 
-		findField.getDocument().addDocumentListener(new DocumentListener() {
-			@Override
-			public void insertUpdate(DocumentEvent e) {
-				typed();
-			}
-			@Override
-			public void removeUpdate(DocumentEvent e) {
-				typed();
-			}
-			@Override
-			public void changedUpdate(DocumentEvent e) {
-			}
-		});
-		findField.addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				if( e.getKeyCode() == KeyEvent.VK_ENTER && !findBox.isPopupVisible()) {
-					e.consume();
-					find(!e.isShiftDown());
-				}
-			}
-		});
-		replaceField.addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				if( e.getKeyCode() == KeyEvent.VK_ENTER && !replaceBox.isPopupVisible()) {
-					e.consume();
-					replace(true);
-				}
-			}
-		});
+		follow(findBox, this::listenToFind);
+		follow(replaceBox, this::listenToReplace);
 		// Esc anywhere in the bar closes it (a list that is open takes the first Esc)
 		getInputMap(WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "closeFind");
 		getActionMap().put("closeFind", new javax.swing.AbstractAction() {
@@ -238,6 +208,57 @@ public class FindPanel extends JPanel {
 			}
 		});
 		setVisible(false);
+	}
+
+	/** listen to the box's text field, now and each time it is given another */
+	private static void follow(JComboBox<String> box, Consumer<JTextField> listen) {
+		listen.accept((JTextField) box.getEditor().getEditorComponent());
+		box.addPropertyChangeListener("editor", e->{
+			if( box.getEditor() != null ) {
+				listen.accept((JTextField) box.getEditor().getEditorComponent());
+			}
+		});
+	}
+
+	private void listenToFind(JTextField field) {
+		findField = field;
+		// a new field isn't tinted yet
+		untinted = null;
+		field.getDocument().addDocumentListener(new DocumentListener() {
+			@Override
+			public void insertUpdate(DocumentEvent e) {
+				typed();
+			}
+			@Override
+			public void removeUpdate(DocumentEvent e) {
+				typed();
+			}
+			@Override
+			public void changedUpdate(DocumentEvent e) {
+			}
+		});
+		field.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if( e.getKeyCode() == KeyEvent.VK_ENTER && !findBox.isPopupVisible()) {
+					e.consume();
+					find(!e.isShiftDown());
+				}
+			}
+		});
+	}
+
+	private void listenToReplace(JTextField field) {
+		replaceField = field;
+		field.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if( e.getKeyCode() == KeyEvent.VK_ENTER && !replaceBox.isPopupVisible()) {
+					e.consume();
+					replace(true);
+				}
+			}
+		});
 	}
 
 	private static Color separatorColor() {
