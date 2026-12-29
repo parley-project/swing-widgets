@@ -50,6 +50,7 @@ A JavaFX counterpart, fx-widgets, was built beside it until November 2026. It is
 | `us.bringardner.swing.datetime` | `DatePanel`, `DayPanel`, `TimePanel`, `Clock` | Date and time picker panels. |
 | | `DateDialog`, `TimeDialog`, `DateAndTimeDialog` | Modal dialogs built from the panels. |
 | | `DateTimeCombo` | A date/time spinner with a button that opens `DateAndTimeDialog`. |
+| `us.bringardner.swing.find` | `FindPanel`, `TextSearch` | A find and replace bar for any `JTextArea`, and the matching behind it. |
 | `us.bringardner.swing.menu` | `RecentItemsMenu` | A "Recent ..." menu of any kind of item, saved with `java.util.prefs.Preferences`. |
 | | `RecentItems` | The list behind that menu, without any UI: newest first, a maximum, saved with `Preferences`. |
 | | `StandardMenus` | The menu bar every Parley application uses: File, Edit, View, the application's menus, Window and Help, with About, Settings… and Quit where each platform expects them. |

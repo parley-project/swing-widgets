@@ -12,6 +12,8 @@
 
 ### Added
 
+- `us.bringardner.swing.find`: `FindPanel`, a find and replace bar for any `JTextArea`, with
+  `TextSearch`, the matching behind it. Both came from parley-fsh-studio.
 - `us.bringardner.swing.gradient.FileIcon`: a file to go with `FolderIcon`, a page with a folded
   corner in the theme's field color and accent, crossed out in red when it can't be read.
 - Applications' own tabs in Settings: register a `us.bringardner.swing.dialog.SettingsPage` with
