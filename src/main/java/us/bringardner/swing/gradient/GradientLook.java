@@ -132,13 +132,24 @@ public final class GradientLook {
 			}
 		}
 
+		// tabs: outside macOS, which draws its own, they would stay the look and feel's pale
+		// blue, too pale for a dark theme's text
+		if( !isAqua() ) {
+			d.put("TabbedPane.contentOpaque", Boolean.FALSE);
+			put(d, "TabbedPane.selected", t.getStart());
+			put(d, "TabbedPane.unselectedBackground", t.getEnd());
+			put(d, "TabbedPane.contentAreaColor", t.getStart());
+		}
+
 		// trees and tables: see-through, the theme's selection, grid, header and arrows
 		put(d, "Tree.selectionBackground", t.getSelection());
 		put(d, "Tree.selectionForeground", t.getSelectionText());
 		put(d, "Tree.selectionBorderColor", t.getSelection());
 		Icon node = icon("V15x15.png", t);
-		d.put("Tree.collapsedIcon", new IconUIResource(icon("tree_closed16x16.png", t)));
-		d.put("Tree.expandedIcon", new IconUIResource(icon("tree_open16x16.png", t)));
+		// the arrow points right on a closed node and down on an open one (the images are
+		// named the other way round)
+		d.put("Tree.collapsedIcon", new IconUIResource(icon("tree_open16x16.png", t)));
+		d.put("Tree.expandedIcon", new IconUIResource(icon("tree_closed16x16.png", t)));
 		d.put("Tree.openIcon", new IconUIResource(node));
 		d.put("Tree.leafIcon", new IconUIResource(node));
 		d.put("Tree.closedIcon", new IconUIResource(node));

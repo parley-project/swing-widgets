@@ -130,6 +130,62 @@ public class TestGradientLook {
 	}
 
 	@Test
+	public void treeArrowsPointRightWhenClosedAndDownWhenOpen() {
+		GradientLook.install();
+		// a down arrow is wide at the top; a right arrow is tall at the left
+		java.awt.image.BufferedImage open = painted(UIManager.getIcon("Tree.expandedIcon"));
+		assertTrue(width(open) > height(open), "open: the arrow points down");
+		java.awt.image.BufferedImage closed = painted(UIManager.getIcon("Tree.collapsedIcon"));
+		assertTrue(height(closed) > width(closed), "closed: the arrow points right");
+	}
+
+	private static java.awt.image.BufferedImage painted(Icon icon) {
+		java.awt.image.BufferedImage ret = new java.awt.image.BufferedImage(icon.getIconWidth(),
+				icon.getIconHeight(), java.awt.image.BufferedImage.TYPE_INT_ARGB);
+		java.awt.Graphics2D g = ret.createGraphics();
+		icon.paintIcon(null, g, 0, 0);
+		g.dispose();
+		return ret;
+	}
+
+	/** How much of the top row of the shape is filled. */
+	private static int width(java.awt.image.BufferedImage image) {
+		for(int y = 0; y < image.getHeight(); y++) {
+			int count = 0;
+			for(int x = 0; x < image.getWidth(); x++) {
+				count += (image.getRGB(x, y) >>> 24) > 128 ? 1 : 0;
+			}
+			if( count > 0 ) {
+				return count;
+			}
+		}
+		return 0;
+	}
+
+	/** How much of the left column of the shape is filled. */
+	private static int height(java.awt.image.BufferedImage image) {
+		for(int x = 0; x < image.getWidth(); x++) {
+			int count = 0;
+			for(int y = 0; y < image.getHeight(); y++) {
+				count += (image.getRGB(x, y) >>> 24) > 128 ? 1 : 0;
+			}
+			if( count > 0 ) {
+				return count;
+			}
+		}
+		return 0;
+	}
+
+	@Test
+	public void tabsTakeTheThemesColors() {
+		GradientLook.install();
+		if( !"Mac OS X".equals(UIManager.getLookAndFeel().getName()) ) {
+			assertEquals(Boolean.FALSE, UIManager.get("TabbedPane.contentOpaque"));
+			assertEquals(Theme.current().getStart().getRGB(), UIManager.getColor("TabbedPane.selected").getRGB());
+		}
+	}
+
+	@Test
 	public void seeThroughClearsATableAndItsScrollPane() {
 		JTable table = new JTable(new Object[][] {{"a", "b"}}, new Object[] {"One", "Two"});
 		JScrollPane sp = new JScrollPane(table);
