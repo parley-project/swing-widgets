@@ -162,6 +162,10 @@ public final class GradientLook {
 		put(d, "Table.selectionForeground", t.getSelectionText());
 		put(d, "TableHeader.background", t.getHeader());
 		put(d, "TableHeader.foreground", t.getHeaderText());
+		// Aqua's header ignores the background above but takes the text color: white on light
+		if( isAqua() ) {
+			d.put("TableHeaderUI", javax.swing.plaf.basic.BasicTableHeaderUI.class.getName());
+		}
 		d.put("Table.ascendingSortIcon", new IconUIResource(icon("UpArrow20x20.png", t)));
 		d.put("Table.descendingSortIcon", new IconUIResource(icon("DnArrow20x20.png", t)));
 
